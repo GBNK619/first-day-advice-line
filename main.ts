@@ -29,6 +29,11 @@ function writeEntry(line: string, outDir: string): void {
       `entry.txt mismatch: expected ${line.length} characters, got ${written.length} characters`,
     );
   }
+  if (written.length < MIN_CHARS || written.length > MAX_CHARS) {
+    throw new Error(
+      `entry.txt gate failed after write: expected ${MIN_CHARS}-${MAX_CHARS} characters, got ${written.length} characters`,
+    );
+  }
 }
 
 writeEntry(LINE, out);
